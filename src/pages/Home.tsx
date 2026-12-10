@@ -50,6 +50,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { CreateChallengeDialog } from "@/components/FriendChallenge";
 import { toast } from "sonner";
 import { shareQuote } from "@/lib/shareApp";
+import DonateBanner from "@/components/DonateBanner";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -504,9 +505,12 @@ export default function Home() {
         >
           <Wind className="h-8 w-8 text-primary-foreground" />
         </button>
-        <p className="mt-3 text-center text-xs text-muted-foreground">
+        <p className="mb-6 mt-3 text-center text-xs text-muted-foreground">
           {t("home.tapToBreathe")}
         </p>
+
+        {/* Sadaqah banner */}
+        <DonateBanner />
       </div>
 
       <CreateChallengeDialog

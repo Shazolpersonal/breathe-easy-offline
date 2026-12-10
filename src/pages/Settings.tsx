@@ -12,6 +12,7 @@ import { exportSessionsCSV } from "@/lib/csvExport";
 import { Download, Upload, Circle, Waves, BarChart3, Flower2, Plus, Trash2, Bell, BellOff, Accessibility, Mic, Heart, Music, FileSpreadsheet, AlertTriangle, Database, Volume2, Info, HeartHandshake, Clipboard, ClipboardPaste, Target } from "lucide-react";
 import { SoundscapeType, getSoundscapeEngine } from "@/lib/soundscapes";
 import SoundscapePicker from "@/components/SoundscapePicker";
+import DonateBanner from "@/components/DonateBanner";
 import { cn } from "@/lib/utils";
 import { toast } from "@/hooks/use-toast";
 import { useRef, useState, useEffect } from "react";
@@ -662,6 +663,8 @@ export default function Settings() {
         </section>
 
       </div>
+
+      <DonateBanner />
 
       <p className="pt-2 text-center text-[11px] text-muted-foreground">{t("settings.credit")}</p>
 
