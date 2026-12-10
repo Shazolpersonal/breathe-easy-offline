@@ -698,6 +698,8 @@ export default function Guide() {
         <div className="mt-8 text-center text-xs text-muted-foreground pb-4">
           <p>{t("guide.footer1")}</p>
           <p className="mt-1">{t("guide.footer2")}</p>
+          <p className="mt-2">{t("guide.disclaimer")}</p>
+          <p className="mt-1">{t("guide.credit")}</p>
         </div>
       </div>
     </div>
