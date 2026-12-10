@@ -747,7 +747,8 @@ export const en: Record<string, string> = {
   // Guide Page
   "guide.title": "Guide",
   "guide.subtitle": "Everything you need to know about Muhurto Breath — your mindful breathing companion.",
-  "guide.version": "v2.0",
+  "guide.version": "v1.0.0",
+  "settings.credit": "Muhurto Breath v1.0.0 · Author: Shazol Islam",
   "guide.searchPlaceholder": "Search guide...",
 
   // Getting Started
