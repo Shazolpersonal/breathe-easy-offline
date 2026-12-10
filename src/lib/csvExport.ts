@@ -4,14 +4,15 @@ import { getCustomTechniques } from "./storage";
 
 const FORMULA_CHARS = ['=', '+', '-', '@', '\t', '\r'];
 
-function escapeCSV(value: string): string {
-  // Security: Prepend a single quote to prevent spreadsheet/CSV injection (DDE)
-  // while preserving the original user data
-  let sanitized = value;
-  if (sanitized.length > 0 && FORMULA_CHARS.includes(sanitized[0])) {
+function escapeCSV(value: unknown): string {
+  // Security: Prepend a single quote to prevent spreadsheet/CSV injection (DDE),
+  // including formulas hidden behind leading whitespace.
+  let sanitized = String(value ?? "");
+  const firstMeaningful = sanitized.replace(/^[ \t]+/, "")[0];
+  if (firstMeaningful && FORMULA_CHARS.includes(firstMeaningful)) {
     sanitized = "'" + sanitized;
   }
-  if (sanitized.includes(",") || sanitized.includes('"') || sanitized.includes("\n")) {
+  if (/[",\n\r]/.test(sanitized)) {
     return `"${sanitized.replace(/"/g, '""')}"`;
   }
   return sanitized;
@@ -41,16 +42,16 @@ export function exportSessionsCSV(): void {
     return [
       d.toISOString().substring(0, 10),
       d.toTimeString().split(" ")[0],
-      escapeCSV(technique?.name || s.techniqueName || s.techniqueId),
+      technique?.name || s.techniqueName || s.techniqueId,
       (s.durationSeconds / 60).toFixed(1),
-      String(s.completedCycles),
-      s.moodBefore != null ? String(s.moodBefore) : "",
-      s.moodAfter != null ? String(s.moodAfter) : "",
-      s.calmScore != null ? String(s.calmScore) : "",
-      s.breathAccuracy != null ? String(s.breathAccuracy) : "",
-      s.avgHeartRate != null ? String(s.avgHeartRate) : "",
-      s.heartCoherence != null ? String(s.heartCoherence) : "",
-    ].join(",");
+      s.completedCycles,
+      s.moodBefore ?? "",
+      s.moodAfter ?? "",
+      s.calmScore ?? "",
+      s.breathAccuracy ?? "",
+      s.avgHeartRate ?? "",
+      s.heartCoherence ?? "",
+    ].map(escapeCSV).join(",");
   });
 
   const csv = [headers.join(","), ...rows].join("\n");
