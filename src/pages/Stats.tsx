@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, LineChart, Line } from "recharts";
-import { getSessions, getCurrentStreak, getLongestStreak, deleteSession } from "@/lib/storage";
+import { getSessions, getCurrentStreak, getLongestStreak, deleteSession, SessionRecord } from "@/lib/storage";
 import { Flame, Clock, Target, Trophy, Brain, BookOpen, ChevronLeft, ChevronRight, Star, Calendar, Zap, TrendingUp, Share2, Search, Trash2 } from "lucide-react";
 import { checkAllBadges } from "@/lib/achievements";
 import { cn } from "@/lib/utils";
@@ -609,7 +609,7 @@ export default function Stats() {
                 { icon: Target, value: sessions.length, label: t("stats.sessions"), suffix: "", span: false, shareable: false },
                 ...(avgCalmScore !== null
                   ? [{ icon: Brain, value: avgCalmScore, label: t("stats.avgCalm"), suffix: "%", span: true, shareable: false }]
-                  : [sessions]),
+                  : []),
               ].map(({ icon: Icon, value, label, suffix, span, shareable }) => (
                 <div key={label} className={`relative flex flex-col items-center rounded-2xl border border-border bg-card p-4 ${span ? "col-span-2" : ""}`}>
                   <Icon className="mb-1 h-5 w-5 text-primary" />
