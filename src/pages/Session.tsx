@@ -26,7 +26,6 @@ import { getCompletedChallengeCount } from "@/lib/challenges";
 import { getPlaylists } from "@/lib/playlists";
 import { completeDay } from "@/lib/programs";
 import { shareOrDownloadCard } from "@/lib/shareCard";
-import DonateDialog from "@/components/DonateDialog";
 import { BreathDetector, RhythmUpdate } from "@/lib/breathDetector";
 import { KeepAwake } from "@capacitor-community/keep-awake";
 import { getSoundscapeEngine, SoundscapeType } from "@/lib/soundscapes";
@@ -197,7 +196,6 @@ export default function Session() {
 
   // ─── Zen Mode State ───
   const [zenMode, setZenMode] = useState(false);
-  const [showDonateDialog, setShowDonateDialog] = useState(false);
   const lastEncouragementRef = useRef(0);
 
   // Session recovery state
@@ -259,13 +257,19 @@ export default function Session() {
     }
   }, [micActive, currentPhases, t]);
 
-  // Cleanup breath detector on unmount
+  // Cleanup breath detector on unmount (mic must never stay on)
+  useEffect(() => {
+    return () => {
+      breathDetectorRef.current?.stop();
+      breathDetectorRef.current = null;
+    };
+  }, []);
 
 
   // ─── Session Recovery on Mount ───
   useEffect(() => {
     try {
-      const savedSession = sessionStorage.getItem(SESSION_STORAGE_KEY);
+      const savedSession = localStorage.getItem(SESSION_STORAGE_KEY);
       if (savedSession) {
         const parsed = JSON.parse(savedSession) as RecoverableSession;
         // Only show recovery if session is recent (within 30 minutes)
@@ -273,11 +277,11 @@ export default function Session() {
           setRecoverableSession(parsed);
           setShowRecoveryDialog(true);
         } else {
-          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+          localStorage.removeItem(SESSION_STORAGE_KEY);
         }
       }
     } catch {
-      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      localStorage.removeItem(SESSION_STORAGE_KEY);
     }
   }, []);
 
@@ -300,7 +304,7 @@ export default function Session() {
         soundscapeType: soundscapeType,
         timestamp: Date.now(),
       };
-      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(recoveryData));
+      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(recoveryData));
     };
 
     // Save immediately and then every 10 seconds
@@ -326,7 +330,7 @@ export default function Session() {
   // ─── Clear Recovery State When Session Completes ───
   useEffect(() => {
     if (state === "done" || state === "idle") {
-      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      localStorage.removeItem(SESSION_STORAGE_KEY);
     }
   }, [state]);
 
@@ -364,14 +368,14 @@ export default function Session() {
       soundscapeEngineRef.current.setVolume(0); // Muted since paused
     }
     
-    sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    localStorage.removeItem(SESSION_STORAGE_KEY);
     setShowRecoveryDialog(false);
     setRecoverableSession(null);
     toast.success(t("recovery.resume"));
   }, [recoverableSession, settings.soundscapeVolume, t]);
 
   const handleDiscardRecovery = useCallback(() => {
-    sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    localStorage.removeItem(SESSION_STORAGE_KEY);
     setShowRecoveryDialog(false);
     setRecoverableSession(null);
   }, []);
@@ -735,6 +739,12 @@ export default function Session() {
       const run = () => {
         tick();
         const drift = Date.now() - expected;
+        if (drift > 2000) {
+          // Returned from background: resync instead of bursting ticks.
+          expected = Date.now() + 1000;
+          intervalRef.current = setTimeout(run, 1000);
+          return;
+        }
         expected += 1000;
         intervalRef.current = setTimeout(run, Math.max(0, 1000 - drift));
       };
@@ -1048,16 +1058,9 @@ export default function Session() {
               }}>{t("session.done.button")}</Button>
             </div>
 
-            <button
-              onClick={() => setShowDonateDialog(true)}
-              className="text-xs text-muted-foreground hover:text-primary transition-colors"
-            >
-              {t("donate.sessionSupport")}
-            </button>
           </div>
         </div>
 
-        <DonateDialog open={showDonateDialog} onOpenChange={setShowDonateDialog} />
       </div>
     );
   }

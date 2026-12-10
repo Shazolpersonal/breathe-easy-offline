@@ -27,8 +27,8 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "box-breathing",
     name: "Box Breathing",
-    description: "Equal timing for all four phases. Used by Navy SEALs to stay calm under pressure.",
-    benefits: ["Reduces stress", "Improves focus", "Calms nervous system"],
+    description: "Equal timing for all four phases. Some people find the steady rhythm helps them pause and refocus.",
+    benefits: ["Steady rhythm", "May help you refocus", "Simple to follow"],
     difficulty: "beginner",
     phases: [
       { type: "inhale", duration: 4, label: "Breathe In" },
@@ -41,8 +41,8 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "4-7-8",
     name: "4-7-8 Relaxation",
-    description: "Dr. Andrew Weil's technique. A natural tranquilizer for the nervous system.",
-    benefits: ["Promotes sleep", "Reduces anxiety", "Lowers heart rate"],
+    description: "A pattern popularised by Dr. Andrew Weil, with a long hold and a longer exhale. Some people use it as part of a bedtime wind-down.",
+    benefits: ["Long exhale", "Bedtime wind-down", "Slow, quiet rhythm"],
     difficulty: "beginner",
     phases: [
       { type: "inhale", duration: 4, label: "Breathe In" },
@@ -54,8 +54,8 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "calm-breath",
     name: "Calm Breath",
-    description: "Simple 4-6 breathing pattern. Longer exhale activates the parasympathetic system.",
-    benefits: ["Quick calm down", "Easy to learn", "Reduces tension"],
+    description: "Simple 4-6 breathing pattern with a longer exhale than inhale.",
+    benefits: ["Easy to learn", "Longer exhale", "Short pause"],
     difficulty: "beginner",
     phases: [
       { type: "inhale", duration: 4, label: "Breathe In" },
@@ -66,8 +66,8 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "equal-breathing",
     name: "Equal Breathing",
-    description: "Sama Vritti — balance inhale and exhale for equilibrium and presence.",
-    benefits: ["Balances mind", "Improves concentration", "Grounds energy"],
+    description: "Sama Vritti — inhale and exhale for the same length of time.",
+    benefits: ["Even rhythm", "Easy to count", "Quiet focus"],
     difficulty: "beginner",
     phases: [
       { type: "inhale", duration: 5, label: "Breathe In" },
@@ -78,8 +78,8 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "wim-hof",
     name: "Wim Hof Method",
-    description: "Power breathing followed by a long retention. Energizing and invigorating.",
-    benefits: ["Boosts energy", "Strengthens immunity", "Increases willpower"],
+    description: "Advanced fast-breathing pattern (this app uses a simplified 2-2 rhythm; it is not the full Wim Hof Method and has no long retention phase). Fast breathing can cause dizziness or fainting — sit or lie down, never practise in water or while driving, and stop at once if you feel unwell.",
+    benefits: ["Advanced only", "Fast rhythm", "Stop if dizzy"],
     difficulty: "advanced",
     rounds: 3,
     phases: [
@@ -91,8 +91,8 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "physiological-sigh",
     name: "Physiological Sigh",
-    description: "Stanford-researched double inhale followed by a long exhale. May help you calm down quickly.",
-    benefits: ["Instant calm", "Reduces CO₂", "Science-backed"],
+    description: "Two short inhales followed by a long exhale. Some people find it a helpful brief pause.",
+    benefits: ["Brief pause", "Long exhale", "Easy to try"],
     difficulty: "beginner",
     phases: [
       { type: "inhale", duration: 2, label: "Inhale 1" },
@@ -104,8 +104,8 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "resonant-breathing",
     name: "Resonant Breathing",
-    description: "5.5 breaths per minute — the ideal rate for heart rate variability and nervous system balance.",
-    benefits: ["Maximizes HRV", "Deep relaxation", "Emotional balance"],
+    description: "About 5.5 breaths per minute — a slow, even rhythm.",
+    benefits: ["Slow rhythm", "Even timing", "Quiet practice"],
     difficulty: "intermediate",
     phases: [
       { type: "inhale", duration: 5.5, label: "Breathe In" },
@@ -116,8 +116,8 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "alternate-nostril",
     name: "Alternate Nostril (Nadi Shodhana)",
-    description: "Ancient yogic technique. Balances left and right brain hemispheres for mental clarity.",
-    benefits: ["Balances hemispheres", "Reduces anxiety", "Enhances focus"],
+    description: "Traditional yogic technique alternating nostrils. Follow the on-screen cues for each side.",
+    benefits: ["Alternating sides", "Needs attention", "Slow rhythm"],
     difficulty: "intermediate",
     phases: [
       { type: "inhale", duration: 4, label: "Left Nostril In" },
@@ -132,8 +132,8 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "diaphragmatic",
     name: "Diaphragmatic Breathing",
-    description: "Deep belly breathing that strengthens the diaphragm. Foundation of all breathing practices.",
-    benefits: ["Strengthens diaphragm", "Lowers blood pressure", "Improves core stability"],
+    description: "Slow belly breathing: let the belly rise as you inhale and fall as you exhale.",
+    benefits: ["Belly breathing", "Slow rhythm", "Easy to learn"],
     difficulty: "beginner",
     phases: [
       { type: "inhale", duration: 4, label: "Belly Rise" },
@@ -144,8 +144,8 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "pursed-lip",
     name: "Pursed Lip Breathing",
-    description: "Medical-grade technique for COPD and asthma patients. Slows breathing rate and improves ventilation.",
-    benefits: ["Opens airways", "Reduces breathlessness", "Medical-grade"],
+    description: "Breathe in through the nose and out slowly through pursed lips. This is a general breathing exercise, not a treatment for COPD, asthma or any other condition.",
+    benefits: ["Slow exhale", "Gentle pace", "Not a treatment"],
     difficulty: "beginner",
     phases: [
       { type: "inhale", duration: 2, label: "Nose Inhale" },
@@ -156,8 +156,8 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "energizing-breath",
     name: "Energizing Breath (2-1-4-1)",
-    description: "Quick inhale, short hold, longer exhale pattern. Activates the sympathetic system for alertness.",
-    benefits: ["Increases alertness", "Morning energizer", "Sharpens mind"],
+    description: "Quick inhale, short hold, longer exhale. Some people use livelier patterns in the morning.",
+    benefits: ["Lively rhythm", "Morning practice", "Short cycle"],
     difficulty: "intermediate",
     phases: [
       { type: "inhale", duration: 2, label: "Quick Inhale" },
@@ -170,8 +170,8 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "4-4-6-2",
     name: "Sleep Breath (4-4-6-2)",
-    description: "Optimized for falling asleep. Extended exhale with brief pause creates a gentle lulling rhythm.",
-    benefits: ["Promotes deep sleep", "Reduces racing thoughts", "Gentle rhythm"],
+    description: "A slow pattern with an extended exhale and brief pause, often used as part of a bedtime wind-down.",
+    benefits: ["Bedtime wind-down", "Slow rhythm", "Gentle pace"],
     difficulty: "beginner",
     phases: [
       { type: "inhale", duration: 4, label: "Breathe In" },
@@ -183,8 +183,52 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   },
 ];
 
+// Unlock thresholds must match src/lib/progression.ts (intermediate: 10, advanced: 25
+// total completed sessions). They are duplicated here, reading the same
+// localStorage key, because progression.ts imports from this file — importing
+// it back would be circular. This guard lives in getTechniqueById so that
+// EVERY entry point is covered, not just the technique cards: a direct
+// /session?technique=wim-hof URL, a playlist step, a program day, a friend
+// challenge link, quick-resume and smart suggestions all resolve the
+// technique through here. A locked preset resolves to undefined, and callers
+// already fall back to the first (beginner) technique.
+export const TECHNIQUE_UNLOCK_THRESHOLDS: Record<BreathingTechnique["difficulty"], number> = {
+  beginner: 0,
+  intermediate: 10,
+  advanced: 25,
+};
+
+export function getTotalCompletedSessions(): number {
+  try {
+    if (typeof localStorage === "undefined") return 0;
+    const raw = localStorage.getItem("breathe_progression");
+    if (!raw) return 0;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return 0;
+    return parsed.reduce(
+      (sum: number, p: { sessionsCompleted?: unknown }) =>
+        sum + (typeof p?.sessionsCompleted === "number" && Number.isFinite(p.sessionsCompleted) ? p.sessionsCompleted : 0),
+      0
+    );
+  } catch {
+    return 0;
+  }
+}
+
+export function isTechniqueUnlocked(
+  technique: BreathingTechnique,
+  totalSessions: number = getTotalCompletedSessions()
+): boolean {
+  // Techniques the user created themselves are always available to them.
+  if (technique.isCustom) return true;
+  return totalSessions >= (TECHNIQUE_UNLOCK_THRESHOLDS[technique.difficulty] ?? 0);
+}
+
 export function getTechniqueById(id: string, customTechniques: BreathingTechnique[] = []): BreathingTechnique | undefined {
-  return [...PRESET_TECHNIQUES, ...customTechniques].find((t) => t.id === id);
+  const technique = [...PRESET_TECHNIQUES, ...customTechniques].find((t) => t.id === id);
+  if (!technique) return undefined;
+  if (!isTechniqueUnlocked(technique)) return undefined;
+  return technique;
 }
 
 export function getCycleDuration(technique: BreathingTechnique): number {

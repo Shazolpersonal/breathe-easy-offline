@@ -1,4 +1,4 @@
-import { BookOpen, Wind, Zap, Trophy, Keyboard, Shield, Accessibility, HelpCircle, ListMusic, GraduationCap, Palette, Heart, Clock, Target, Sparkles, Database, Search } from "lucide-react";
+import { BookOpen, Wind, Zap, Trophy, Keyboard, Shield, Accessibility, HelpCircle, ListMusic, GraduationCap, Palette, Heart, Clock, Target, Sparkles, Database, Search, AlertTriangle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -204,7 +204,7 @@ export default function Guide() {
       "custom": ["custom", "pyramid", "create", "কাস্টম", "পিরামিড", "তৈরি"],
       "playlists": ["playlist", "chain", "প্লেলিস্ট"],
       "programs": ["program", "stress", "sleep", "focus", "প্রোগ্রাম", "চাপ", "ঘুম", "ফোকাস"],
-      "smart-features": ["smart", "wake", "goal", "resume", "recovery", "finish", "streak freeze", "suggestion", "weekly", "স্মার্ট", "লক্ষ্য", "পুনরায়"],
+      "smart-features": ["smart", "wake", "goal", "resume", "recovery", "suggestion", "weekly", "স্মার্ট", "লক্ষ্য", "পুনরায়"],
       "progress": ["xp", "level", "badge", "streak", "mood", "challenge", "insight", "অগ্রগতি", "স্তর", "ব্যাজ", "ধারা", "মুড"],
       "shortcuts": ["keyboard", "shortcut", "key", "কীবোর্ড", "শর্টকাট"],
       "data-backup": ["backup", "export", "import", "csv", "clipboard", "auto-backup", "ব্যাকআপ", "এক্সপোর্ট", "ইমপোর্ট"],
@@ -241,6 +241,15 @@ export default function Guide() {
           <Badge variant="outline" className="text-[10px] ml-auto">{t("guide.version")}</Badge>
         </div>
         <p className="text-muted-foreground text-sm mb-4">{t("guide.subtitle")}</p>
+
+        {/* Medical warning — shown up front, not hidden in the footer */}
+        <div role="note" className="mb-4 flex items-start gap-3 rounded-xl border-2 border-destructive/60 bg-destructive/10 p-4">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" aria-hidden="true" />
+          <div>
+            <h2 className="text-sm font-bold text-foreground">{t("guide.medicalWarningTitle")}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-foreground">{t("guide.disclaimer")}</p>
+          </div>
+        </div>
 
         {/* Search */}
         <div className="relative mb-3">
@@ -303,6 +312,10 @@ export default function Guide() {
             <AccordionContent>
               <div className="space-y-4">
                 <p className="text-sm text-muted-foreground">{t("guide.techniquesIntro")}</p>
+                <p className="flex items-start gap-2 rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-sm text-foreground">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+                  <span>{t("guide.techniquesWarning")}</span>
+                </p>
                 <TechniqueTable />
                 <Separator />
                 <div>
@@ -357,12 +370,6 @@ export default function Guide() {
                   </InfoBlock>
                   <InfoBlock title={`📊 ${t("guide.calmScore")}`}>
                     <p>{t("guide.calmScoreDesc")}</p>
-                  </InfoBlock>
-                  <InfoBlock title={`⏱️ ${t("guide.estimatedFinish")}`}>
-                    <p>{t("guide.estimatedFinishDesc")}</p>
-                  </InfoBlock>
-                  <InfoBlock title={`🫁 ${t("guide.breathingRate")}`}>
-                    <p>{t("guide.breathingRateDesc")}</p>
                   </InfoBlock>
                 </div>
                 <div>
@@ -462,17 +469,11 @@ export default function Guide() {
                   <InfoBlock title={`🔄 ${t("guide.sessionRecovery")}`}>
                     <p>{t("guide.sessionRecoveryDesc")}</p>
                   </InfoBlock>
-                  <InfoBlock title={`❄️ ${t("guide.streakFreeze")}`}>
-                    <p>{t("guide.streakFreezeDesc")}</p>
-                  </InfoBlock>
                   <InfoBlock title={`📊 ${t("guide.weeklySummary")}`}>
                     <p>{t("guide.weeklySummaryDesc")}</p>
                   </InfoBlock>
                   <InfoBlock title={`💡 ${t("guide.smartSuggestions")}`}>
                     <p>{t("guide.smartSuggestionsDesc")}</p>
-                  </InfoBlock>
-                  <InfoBlock title={`📝 ${t("guide.journalInspiration")}`}>
-                    <p>{t("guide.journalInspirationDesc")}</p>
                   </InfoBlock>
                 </div>
               </div>
@@ -495,7 +496,6 @@ export default function Guide() {
                       { labelKey: "guide.xp.duration", valueKey: "guide.xp.durationVal" },
                       { labelKey: "guide.xp.difficulty", valueKey: "guide.xp.difficultyVal" },
                       { labelKey: "guide.xp.calmScore", valueKey: "guide.xp.calmScoreVal" },
-                      { labelKey: "guide.xp.moodBoost", valueKey: "guide.xp.moodBoostVal" },
                       { labelKey: "guide.xp.streakBonus", valueKey: "guide.xp.streakBonusVal" },
                       { labelKey: "guide.xp.firstToday", valueKey: "guide.xp.firstTodayVal" },
                       { labelKey: "guide.xp.challenges", valueKey: "guide.xp.challengesVal" },
@@ -698,7 +698,7 @@ export default function Guide() {
         <div className="mt-8 text-center text-xs text-muted-foreground pb-4">
           <p>{t("guide.footer1")}</p>
           <p className="mt-1">{t("guide.footer2")}</p>
-          <p className="mt-2">{t("guide.disclaimer")}</p>
+          <p className="mx-auto mt-3 max-w-md rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-left text-sm text-foreground">{t("guide.disclaimer")}</p>
           <p className="mt-1">{t("guide.credit")}</p>
         </div>
       </div>

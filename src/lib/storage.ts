@@ -271,6 +271,8 @@ export function getDataSummary(): { sessions: number; journals: number; moodReco
 }
 
 // Export / Import
+const BACKUP_EXTRA_KEYS = ["breathe_xp", "breathe_mood_records", "breathe_challenge_history", "breathe_progression", "breathe_badges_seen", "breathe_playlists", "breathe_program_enrollments", "breathe_reminders", "breathe_friend_challenges", "breathe_language", "breathe_onboarding_done", "breathe_last_session_config", "breathe_weekly_summary_seen"];
+
 export function exportData(): string {
   setLastBackupDate();
   const data: Record<string, unknown> = {
@@ -280,7 +282,7 @@ export function exportData(): string {
     favorites: getFavorites(),
   };
   // Include additional localStorage keys for complete backup
-  const extraKeys = ["breathe_xp", "breathe_mood_records", "breathe_challenge_history", "breathe_progression", "breathe_badges_seen"];
+  const extraKeys = BACKUP_EXTRA_KEYS;
   for (const key of extraKeys) {
     const raw = localStorage.getItem(key);
     if (raw) {
@@ -356,6 +358,20 @@ export function validateImportData(json: string): ImportValidationResult {
 
   try {
     const data = JSON.parse(json, secureJsonReviver);
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      return { success: false, errors: ["import.error.invalidJson"], warnings };
+    }
+    const knownFields = ["sessions", "settings", "customTechniques", "favorites", ...BACKUP_EXTRA_KEYS];
+    if (!knownFields.some((k) => data[k] !== undefined)) {
+      return { success: false, errors: ["import.error.invalidJson"], warnings };
+    }
+    for (const key of BACKUP_EXTRA_KEYS) {
+      const v = data[key];
+      if (v !== undefined && v !== null && typeof v !== "object" && typeof v !== "string") {
+        errors.push("import.error.invalidJson");
+      }
+      if (typeof v === "string" && v.length > 100000) errors.push("import.error.invalidJson");
+    }
 
     // Validate sessions
     if (data.sessions !== undefined) {
@@ -412,9 +428,14 @@ export function validateImportData(json: string): ImportValidationResult {
 }
 
 
+function snapshotBeforeImport() {
+  try { localStorage.setItem("breathe_pre_import_backup", exportData()); } catch { /* ignore */ }
+}
+
 export function importDataSmart(json: string, skipDuplicates: boolean = true): ImportValidationResult {
   const validation = validateImportData(json);
   if (!validation.success) return validation;
+  snapshotBeforeImport();
 
   const data = sanitizeObjectStrings(JSON.parse(json, secureJsonReviver));
   const existingSessions = getSessions();
@@ -470,10 +491,10 @@ export function importDataSmart(json: string, skipDuplicates: boolean = true): I
   }
 
   // Restore additional keys
-  const extraKeys = ["breathe_xp", "breathe_mood_records", "breathe_challenge_history", "breathe_progression", "breathe_badges_seen"];
+  const extraKeys = BACKUP_EXTRA_KEYS;
   for (const key of extraKeys) {
-    if (data[key] != null && typeof data[key] === "object") {
-      localStorage.setItem(key, JSON.stringify(data[key]));
+    if (data[key] != null && (typeof data[key] === "object" || typeof data[key] === "string")) {
+      localStorage.setItem(key, typeof data[key] === "string" ? data[key] : JSON.stringify(data[key]));
     }
   }
 
@@ -492,6 +513,7 @@ export function importDataSmart(json: string, skipDuplicates: boolean = true): I
 export function importData(json: string) {
   const validation = validateImportData(json);
   if (!validation.success) throw new Error("Invalid import data");
+  snapshotBeforeImport();
   const data = sanitizeObjectStrings(JSON.parse(json, secureJsonReviver));
   // Validate sessions array
   if (data.sessions) {
@@ -515,10 +537,10 @@ export function importData(json: string) {
     setJSON(KEYS.favorites, data.favorites);
   }
   // Restore additional keys
-  const extraKeys = ["breathe_xp", "breathe_mood_records", "breathe_challenge_history", "breathe_progression", "breathe_badges_seen"];
+  const extraKeys = BACKUP_EXTRA_KEYS;
   for (const key of extraKeys) {
-    if (data[key] != null && typeof data[key] === "object") {
-      localStorage.setItem(key, JSON.stringify(data[key]));
+    if (data[key] != null && (typeof data[key] === "object" || typeof data[key] === "string")) {
+      localStorage.setItem(key, typeof data[key] === "string" ? data[key] : JSON.stringify(data[key]));
     }
   }
 }

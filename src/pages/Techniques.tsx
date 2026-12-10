@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Plus, Search, Filter } from "lucide-react";
+import { Plus, Search, Filter, AlertTriangle } from "lucide-react";
 import TechniqueCard from "@/components/TechniqueCard";
 import { PRESET_TECHNIQUES, BreathingTechnique, PyramidConfig } from "@/lib/techniques";
 import { getCustomTechniques, getFavorites, toggleFavorite, saveCustomTechnique, deleteCustomTechnique } from "@/lib/storage";
@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { getAllProgressionsPublic, isUnlocked, getProgression } from "@/lib/progression";
+import { getAllProgressionsPublic, getProgression } from "@/lib/progression";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 type DifficultyFilter = "all" | "beginner" | "intermediate" | "advanced" | "favorites";
@@ -252,10 +252,24 @@ export default function Techniques() {
                   </div>
                 )}
 
+                <p className="flex items-start gap-2 rounded-lg border border-destructive/50 bg-destructive/10 p-2.5 text-xs text-foreground">
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-destructive" aria-hidden="true" />
+                  <span>{t("techniques.customWarning")}</span>
+                </p>
+
                 <Button className="w-full" onClick={handleCreateCustom}>{t("techniques.createButton")}</Button>
               </div>
             </DialogContent>
           </Dialog>
+        </div>
+
+        {/* Medical warning — visible before any technique can be started */}
+        <div role="note" className="mb-4 flex items-start gap-3 rounded-xl border-2 border-destructive/60 bg-destructive/10 p-3.5">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" aria-hidden="true" />
+          <div>
+            <h2 className="text-sm font-bold text-foreground">{t("techniques.medicalWarningTitle")}</h2>
+            <p className="mt-1 text-xs leading-relaxed text-foreground">{t("techniques.medicalWarningDesc")}</p>
+          </div>
         </div>
 
         {/* Bug 6: Search & Filter */}

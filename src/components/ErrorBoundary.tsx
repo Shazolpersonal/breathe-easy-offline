@@ -25,8 +25,19 @@ export default class ErrorBoundary extends Component<Props, State> {
   };
 
   handleClearData = () => {
+    const ok = window.confirm(
+      "সব তথ্য মুছে যাবে। সত্যিই মুছবেন?\nAll app data will be erased. Are you sure?",
+    );
+    if (!ok) return;
     try {
+      // Keep a recovery snapshot under a separate key before wiping.
+      const snapshot: Record<string, string> = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k) snapshot[k] = localStorage.getItem(k) || "";
+      }
       localStorage.clear();
+      localStorage.setItem("breathe_erased_snapshot", JSON.stringify(snapshot));
     } catch { /* empty */ }
     window.location.reload();
   };

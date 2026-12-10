@@ -102,6 +102,8 @@ export function getUnlockRemaining(technique: BreathingTechnique, totalSessions?
 }
 
 export function getScaledPhases(technique: BreathingTechnique, level: number): BreathingPhase[] {
+  // A user's own custom pattern must never change silently with level.
+  if (technique.isCustom) return technique.phases.map((p) => ({ ...p }));
   const bonus = Math.max(0, level - 1); // +1s per level above 1
   return technique.phases.map((p) => ({
     ...p,

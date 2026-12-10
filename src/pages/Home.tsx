@@ -10,7 +10,6 @@ import {
   Quote,
   Trophy,
   Share2,
-  Heart,
   Play,
 } from "lucide-react";
 import SmartSuggestion from "@/components/SmartSuggestion";
@@ -51,7 +50,6 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { CreateChallengeDialog } from "@/components/FriendChallenge";
 import { toast } from "sonner";
 import { shareQuote } from "@/lib/shareApp";
-import DonateDialog from "@/components/DonateDialog";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -59,7 +57,6 @@ export default function Home() {
   const { settings } = useSettings();
   const [favorites, setFavorites] = useState(getFavorites);
   const [showChallengeDialog, setShowChallengeDialog] = useState(false);
-  const [showDonateDialog, setShowDonateDialog] = useState(false);
   const streak = useMemo(() => getCurrentStreak(), []);
   const todayMin = useMemo(() => getTodayMinutes(), []);
   const dailyGoal = settings.dailyGoalMinutes;
@@ -165,18 +162,6 @@ export default function Home() {
               </h1>
             </div>
             <div className="flex items-center gap-2">
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={() => setShowDonateDialog(true)}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:text-primary hover:bg-primary/10 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-ring focus-visible:ring-offset-2"
-                    aria-label={t("donate.supportUs")}
-                  >
-                    <Heart className="h-4 w-4" />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>{t("donate.supportUs")}</TooltipContent>
-              </Tooltip>
               <div className="flex items-center rounded-full border border-border bg-card p-0.5 text-xs font-medium">
                 <button
                   onClick={() => setLanguage("en")}
@@ -527,10 +512,6 @@ export default function Home() {
       <CreateChallengeDialog
         open={showChallengeDialog}
         onOpenChange={setShowChallengeDialog}
-      />
-      <DonateDialog
-        open={showDonateDialog}
-        onOpenChange={setShowDonateDialog}
       />
     </div>
   );

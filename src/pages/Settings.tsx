@@ -18,7 +18,6 @@ import { useRef, useState, useEffect } from "react";
 import { VisualizationType } from "@/components/BreathingVisualizer";
 import { getReminders, addReminder, updateReminder, deleteReminder, requestNotificationPermission, getNotificationPermission, Reminder } from "@/lib/reminders";
 import { getAvailableVoices, hasBengaliVoice, previewVoice, type VoiceInfo } from "@/lib/voice";
-import DonateDialog from "@/components/DonateDialog";
 
 export default function Settings() {
   const { theme, setTheme, themeMode, setThemeMode } = useTheme();
@@ -29,7 +28,6 @@ export default function Settings() {
   const [notifPermission, setNotifPermission] = useState(getNotificationPermission);
   const [voices, setVoices] = useState(() => getAvailableVoices());
   const [bnAvailable, setBnAvailable] = useState(() => hasBengaliVoice());
-  const [showDonateDialog, setShowDonateDialog] = useState(false);
 
   // Re-fetch voices when they load asynchronously
   useEffect(() => {
@@ -43,14 +41,35 @@ export default function Settings() {
 
   const DAYS_KEYS = ["day.sun", "day.mon", "day.tue", "day.wed", "day.thu", "day.fri", "day.sat"];
 
-  const handleExport = () => {
-    const blob = new Blob([exportData()], { type: "application/json" });
+  const handleExport = async () => {
+    const data = exportData();
+    const isNative = !!(window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
+    // In the Android app a blob download can silently fail, so use the
+    // system share sheet, then clipboard, and only then report success.
+    if (isNative && navigator.share) {
+      try {
+        await navigator.share({ title: "muhurto-breath-data.json", text: data });
+        toast({ title: t("settings.dataExported") });
+        return;
+      } catch { /* fall through to clipboard */ }
+    }
+    if (isNative) {
+      try {
+        await navigator.clipboard.writeText(data);
+        toast({ title: t("settings.clipboardCopied") });
+        return;
+      } catch {
+        toast({ title: t("settings.clipboardError"), variant: "destructive" });
+        return;
+      }
+    }
+    const blob = new Blob([data], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = "muhurto-breath-data.json";
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     toast({ title: t("settings.dataExported") });
   };
 
@@ -68,6 +87,10 @@ export default function Settings() {
         return;
       }
       
+      const confirmMsg = language === "bn"
+        ? "আমদানি করলে বর্তমান তথ্যের সঙ্গে নতুন তথ্য মিশবে এবং কিছু সেটিং বদলে যাবে। আগের তথ্যের একটি কপি ফোনে রাখা হবে। চালিয়ে যাবেন?"
+        : "Importing will merge new data with your current data and replace some settings. A copy of your current data will be kept on this phone. Continue?";
+      if (!window.confirm(confirmMsg)) return;
       const result = importDataSmart(content, true);
       if (result.success) {
         const msg = result.stats 
@@ -621,6 +644,10 @@ export default function Settings() {
                     toast({ title: t("settings.clipboardEmpty"), variant: "destructive" });
                     return;
                   }
+                  const confirmMsg = language === "bn"
+                    ? "আমদানি করলে বর্তমান তথ্য বদলে যাবে। আগের তথ্যের একটি কপি ফোনে রাখা হবে। চালিয়ে যাবেন?"
+                    : "Importing will replace your current data. A copy will be kept on this phone. Continue?";
+                  if (!window.confirm(confirmMsg)) return;
                   importDataFromCompact(text.trim());
                   toast({ title: t("settings.dataImported") });
                   window.location.reload();
@@ -634,26 +661,10 @@ export default function Settings() {
           </div>
         </section>
 
-        {/* Support Us / Donate */}
-        <section className="rounded-2xl border border-primary/20 bg-primary/5 p-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15">
-              <HeartHandshake className="h-5 w-5 text-primary" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h2 className="text-sm font-semibold text-foreground">{t("donate.supportUs")}</h2>
-              <p className="text-xs text-muted-foreground">{t("donate.supportSubtitle")}</p>
-            </div>
-          </div>
-          <Button className="mt-3 w-full gap-2" onClick={() => setShowDonateDialog(true)}>
-            <Heart className="h-4 w-4" /> {t("donate.button")}
-          </Button>
-        </section>
       </div>
 
       <p className="pt-2 text-center text-[11px] text-muted-foreground">{t("settings.credit")}</p>
 
-      <DonateDialog open={showDonateDialog} onOpenChange={setShowDonateDialog} />
     </div>
   );
 }

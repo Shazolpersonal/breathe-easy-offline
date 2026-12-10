@@ -53,3 +53,40 @@ if (hasAndroid) {
 }
 
 // versionName patch runs after cap add android, via capacitor:sync:before hook.
+
+// Android manifest: mic/camera permissions for breath detection and
+// heart-rate features (requested at runtime only when the user opens them),
+// plus a stable versionCode derived from the versionName (1.0.0 -> 10000).
+if (hasAndroid) {
+  const manifestPath = join(root, "android/app/src/main/AndroidManifest.xml");
+  if (existsSync(manifestPath)) {
+    let manifest = readFileSync(manifestPath, "utf8");
+    for (const perm of ["android.permission.RECORD_AUDIO", "android.permission.CAMERA"]) {
+      if (!manifest.includes(perm)) {
+        manifest = manifest.replace(
+          /(<uses-permission android:name="android\.permission\.INTERNET" \/>)/,
+          `$1\n    <uses-permission android:name="${perm}" />`,
+        );
+      }
+    }
+    if (!manifest.includes("android.hardware.camera")) {
+      manifest = manifest.replace(
+        /(<uses-permission android:name="android\.permission\.CAMERA" \/>)/,
+        '$1\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-feature android:name="android.hardware.microphone" android:required="false" />',
+      );
+    }
+    writeFileSync(manifestPath, manifest);
+    console.log("patched AndroidManifest permissions (mic/camera, optional features)");
+  }
+  const gradlePath2 = join(root, "android/app/build.gradle");
+  if (existsSync(gradlePath2)) {
+    const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+    const [maj, min, pat] = String(pkg.version || "1.0.0").split(".").map((n) => parseInt(n, 10) || 0);
+    const code = maj * 10000 + min * 100 + pat;
+    let gradle2 = readFileSync(gradlePath2, "utf8");
+    gradle2 = gradle2.replace(/versionCode \d+/, `versionCode ${code}`);
+    gradle2 = gradle2.replace(/versionName "[^"]*"/, `versionName "${pkg.version}"`);
+    writeFileSync(gradlePath2, gradle2);
+    console.log(`patched android versionCode ${code} versionName ${pkg.version}`);
+  }
+}
