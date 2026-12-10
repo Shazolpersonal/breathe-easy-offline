@@ -93,7 +93,7 @@ export const en: Record<string, string> = {
   "technique.wim-hof.benefits.2": "Increases willpower",
 
   "technique.physiological-sigh.name": "Physiological Sigh",
-  "technique.physiological-sigh.description": "Stanford-researched double inhale followed by a long exhale. The fastest way to calm down in real-time.",
+  "technique.physiological-sigh.description": "Stanford-researched double inhale followed by a long exhale. May help you calm down quickly.",
   "technique.physiological-sigh.benefits.0": "Instant calm",
   "technique.physiological-sigh.benefits.1": "Reduces CO₂",
   "technique.physiological-sigh.benefits.2": "Science-backed",
@@ -732,10 +732,10 @@ export const en: Record<string, string> = {
 
   // Donate
   "donate.title": "Support Muhurto",
-  "donate.subtitle": "Help us reach millions with free breathing tools. Every donation fuels our mission.",
+  "donate.subtitle": "Help us reach more people with breathing tools. Every donation fuels our mission.",
   "donate.button": "Donate",
   "donate.custom": "Custom amount",
-  "donate.thanks": "Thank you for your generous support! You're helping millions breathe better.",
+  "donate.thanks": "Thank you for your generous support! You're helping more people breathe better.",
   "donate.thanksTitle": "Thank You! 💚",
   "donate.secure": "Payments are processed securely by 2Checkout (Verifone). We never see your card details.",
   "donate.invalidAmount": "Please choose or enter an amount",
@@ -1023,6 +1023,8 @@ export const en: Record<string, string> = {
   // Footer
   "guide.footer1": "Muhurto Breath — Take a moment to breathe. 🌬️",
   "guide.footer2": "Made with ❤️ for mindful breathing.",
+  "guide.disclaimer": "This is not a substitute for medical care. If you have breathing problems, heart disease, or are pregnant, consult a doctor. Stop if you feel dizzy.",
+  "guide.credit": "Author: Shazol Islam",
 
   // Daily Goal
   "settings.dailyGoal": "Daily Goal: {{min}} min",
