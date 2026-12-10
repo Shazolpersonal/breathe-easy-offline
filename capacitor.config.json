@@ -1,6 +1,6 @@
 {
   "appId": "com.shazol.breatheeasy",
-  "appName": "Muhurto Breath",
+  "appName": "মুহূর্ত ব্রেথ",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"
