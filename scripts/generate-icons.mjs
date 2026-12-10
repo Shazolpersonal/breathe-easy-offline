@@ -1,1 +1,55 @@
-Ly8gSW5zdGFsbHMgdGhlIGZpbmFsIGJyYW5kIGljb25zICjgpq7gp4Hgprngp4LgprDgp43gpqQg4Kas4KeN4Kaw4KeH4KalKSBmcm9tIHJlc291cmNlcy9pY29ucy5iNjQuanNvbi4KLy8gVGhlIFBOR3MgYXJlIHN0b3JlZCBiYXNlNjQtZW5jb2RlZCBiZWNhdXNlIHRoaXMgcmVwbyBpcyB1cGRhdGVkIHRocm91Z2ggYQovLyB0ZXh0LW9ubHkgcHVzaCBwYXRoOyBkZWNvZGluZyByZXN0b3JlcyB0aGUgZXhhY3QgYnJhbmQtZGVzaWduIGZpbGVzLgovLyBSdW4gYmVmb3JlIHRoZSB3ZWIgYnVpbGQgKHdyaXRlcyBwdWJsaWMvKikgYW5kIGFnYWluIGFmdGVyCi8vIGBjYXAgYWRkIGFuZHJvaWRgIChhbHNvIHdyaXRlcyB0aGUgQW5kcm9pZCBsYXVuY2hlciBpY29ucykuCmltcG9ydCB7IGV4aXN0c1N5bmMsIG1rZGlyU3luYywgcmVhZEZpbGVTeW5jLCB3cml0ZUZpbGVTeW5jIH0gZnJvbSAibm9kZTpmcyI7CmltcG9ydCB7IGRpcm5hbWUsIGpvaW4gfSBmcm9tICJub2RlOnBhdGgiOwppbXBvcnQgeyBmaWxlVVJMVG9QYXRoIH0gZnJvbSAibm9kZTp1cmwiOwoKY29uc3Qgcm9vdCA9IGpvaW4oZGlybmFtZShmaWxlVVJMVG9QYXRoKGltcG9ydC5tZXRhLnVybCkpLCAiLi4iKTsKY29uc3QgZmlsZXMgPSBKU09OLnBhcnNlKHJlYWRGaWxlU3luYyhqb2luKHJvb3QsICJyZXNvdXJjZXMvaWNvbnMuYjY0Lmpzb24iKSwgInV0ZjgiKSk7CmNvbnN0IHJlc0RpciA9IGpvaW4ocm9vdCwgImFuZHJvaWQvYXBwL3NyYy9tYWluL3JlcyIpOwpjb25zdCBoYXNBbmRyb2lkID0gZXhpc3RzU3luYyhyZXNEaXIpOwoKZm9yIChjb25zdCBbcGF0aCwgYjY0XSBvZiBPYmplY3QuZW50cmllcyhmaWxlcykpIHsKICBsZXQgb3V0OwogIGlmIChwYXRoLnN0YXJ0c1dpdGgoInB1YmxpYy8iKSkgewogICAgb3V0ID0gam9pbihyb290LCBwYXRoKTsKICB9IGVsc2UgaWYgKHBhdGguc3RhcnRzV2l0aCgiYW5kcm9pZC8iKSkgewogICAgaWYgKCFoYXNBbmRyb2lkKSBjb250aW51ZTsKICAgIG91dCA9IGpvaW4ocmVzRGlyLCBwYXRoLnNsaWNlKCJhbmRyb2lkLyIubGVuZ3RoKSk7CiAgfSBlbHNlIHsKICAgIGNvbnRpbnVlOwogIH0KICBta2RpclN5bmMoZGlybmFtZShvdXQpLCB7IHJlY3Vyc2l2ZTogdHJ1ZSB9KTsKICB3cml0ZUZpbGVTeW5jKG91dCwgQnVmZmVyLmZyb20oYjY0LCAiYmFzZTY0IikpOwogIGNvbnNvbGUubG9nKCJ3cm90ZSIsIG91dC5yZXBsYWNlKHJvb3QgKyAiLyIsICIiKSk7Cn0KCmlmIChoYXNBbmRyb2lkKSB7CiAgY29uc3QgdmFsdWVzRGlyID0gam9pbihyZXNEaXIsICJ2YWx1ZXMiKTsKICBta2RpclN5bmModmFsdWVzRGlyLCB7IHJlY3Vyc2l2ZTogdHJ1ZSB9KTsKICB3cml0ZUZpbGVTeW5jKAogICAgam9pbih2YWx1ZXNEaXIsICJpY19sYXVuY2hlcl9iYWNrZ3JvdW5kLnhtbCIpLAogICAgJzw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9InV0Zi04Ij8+XG48cmVzb3VyY2VzPlxuICAgIDxjb2xvciBuYW1lPSJpY19sYXVuY2hlcl9iYWNrZ3JvdW5kIj4jMEIzRDJFPC9jb2xvcj5cbjwvcmVzb3VyY2VzPlxuJywKICApOwogIGNvbnNvbGUubG9nKCJ3cm90ZSBhbmRyb2lkIGFkYXB0aXZlLWljb24gYmFja2dyb3VuZCBjb2xvciAjMEIzRDJFIik7Cn0gZWxzZSB7CiAgY29uc29sZS5sb2coImFuZHJvaWQvIG5vdCBwcmVzZW50LCBza2lwcGVkIGxhdW5jaGVyIGljb25zIik7Cn0KCi8vIEtlZXAgdGhlIEFuZHJvaWQgdmVyc2lvbk5hbWUgaW4gc3RlcCB3aXRoIHBhY2thZ2UuanNvbiAoMS4wLjApLgppZiAoaGFzQW5kcm9pZCkgewogIGNvbnN0IGdyYWRsZVBhdGggPSBqb2luKHJvb3QsICJhbmRyb2lkL2FwcC9idWlsZC5ncmFkbGUiKTsKICBpZiAoZXhpc3RzU3luYyhncmFkbGVQYXRoKSkgewogICAgY29uc3QgZ3JhZGxlID0gcmVhZEZpbGVTeW5jKGdyYWRsZVBhdGgsICJ1dGY4Iik7CiAgICBjb25zdCBwYXRjaGVkID0gZ3JhZGxlLnJlcGxhY2UoL3ZlcnNpb25OYW1lICJbXiJdKiIvLCAndmVyc2lvbk5hbWUgIjEuMC4wIicpOwogICAgaWYgKHBhdGNoZWQgIT09IGdyYWRsZSkgewogICAgICB3cml0ZUZpbGVTeW5jKGdyYWRsZVBhdGgsIHBhdGNoZWQpOwogICAgICBjb25zb2xlLmxvZygicGF0Y2hlZCBhbmRyb2lkIHZlcnNpb25OYW1lIHRvIDEuMC4wIik7CiAgICB9CiAgfQp9CgovLyB2ZXJzaW9uTmFtZSBwYXRjaCBydW5zIGFmdGVyIGNhcCBhZGQgYW5kcm9pZCwgdmlhIGNhcGFjaXRvcjpzeW5jOmJlZm9yZSBob29rLgo=
+// Installs the final brand icons (মুহূর্ত ব্রেথ) from resources/icons.b64.json.
+// The PNGs are stored base64-encoded because this repo is updated through a
+// text-only push path; decoding restores the exact brand-design files.
+// Run before the web build (writes public/*) and again after
+// `cap add android` (also writes the Android launcher icons).
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const files = JSON.parse(readFileSync(join(root, "resources/icons.b64.json"), "utf8"));
+const resDir = join(root, "android/app/src/main/res");
+const hasAndroid = existsSync(resDir);
+
+for (const [path, b64] of Object.entries(files)) {
+  let out;
+  if (path.startsWith("public/")) {
+    out = join(root, path);
+  } else if (path.startsWith("android/")) {
+    if (!hasAndroid) continue;
+    out = join(resDir, path.slice("android/".length));
+  } else {
+    continue;
+  }
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, Buffer.from(b64, "base64"));
+  console.log("wrote", out.replace(root + "/", ""));
+}
+
+if (hasAndroid) {
+  const valuesDir = join(resDir, "values");
+  mkdirSync(valuesDir, { recursive: true });
+  writeFileSync(
+    join(valuesDir, "ic_launcher_background.xml"),
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0B3D2E</color>\n</resources>\n',
+  );
+  console.log("wrote android adaptive-icon background color #0B3D2E");
+} else {
+  console.log("android/ not present, skipped launcher icons");
+}
+
+// Keep the Android versionName in step with package.json (1.0.0).
+if (hasAndroid) {
+  const gradlePath = join(root, "android/app/build.gradle");
+  if (existsSync(gradlePath)) {
+    const gradle = readFileSync(gradlePath, "utf8");
+    const patched = gradle.replace(/versionName "[^"]*"/, 'versionName "1.0.0"');
+    if (patched !== gradle) {
+      writeFileSync(gradlePath, patched);
+      console.log("patched android versionName to 1.0.0");
+    }
+  }
+}
+
+// versionName patch runs after cap add android, via capacitor:sync:before hook.
