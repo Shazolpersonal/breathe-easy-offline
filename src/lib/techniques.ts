@@ -91,7 +91,7 @@ export const PRESET_TECHNIQUES: BreathingTechnique[] = [
   {
     id: "physiological-sigh",
     name: "Physiological Sigh",
-    description: "Stanford-researched double inhale followed by a long exhale. The fastest way to calm down in real-time.",
+    description: "Stanford-researched double inhale followed by a long exhale. May help you calm down quickly.",
     benefits: ["Instant calm", "Reduces CO₂", "Science-backed"],
     difficulty: "beginner",
     phases: [
