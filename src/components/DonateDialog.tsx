@@ -27,7 +27,7 @@ export default function DonateDialog({ open, onOpenChange }: DonateDialogProps) 
   const amount = selected ?? (parseFloat(custom) || 0);
 
   const handleDonate = () => {
-    if (amount <= 0) {
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 100000) {
       toast.error(t("donate.invalidAmount"));
       return;
     }
