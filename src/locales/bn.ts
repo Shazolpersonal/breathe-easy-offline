@@ -15,7 +15,7 @@ export const bn: Record<string, string> = {
   "home.greeting.morning": "সুপ্রভাত",
   "home.greeting.afternoon": "শুভ অপরাহ্ন",
   "home.greeting.evening": "শুভ সন্ধ্যা",
-  "home.greeting.night": "রাতের পাখি",
+  "home.greeting.night": "শুভ রাত্রি",
   "home.subtitle": "— একটু সময় নিয়ে শ্বাস নিন।",
   "home.dayStreak": "দিনের ধারা",
   "home.minToday": "আজ মিনিট",
@@ -601,7 +601,7 @@ export const bn: Record<string, string> = {
 
   // Theme Mode
   "settings.themeMode": "থিম মোড",
-  "settings.themeMode.manual": "ডার্ক 모ড",
+  "settings.themeMode.manual": "ডার্ক মোড",
   "settings.themeMode.manual-light": "লাইট মোড",
   "settings.themeMode.auto": "অটো",
   "settings.themeMode.autoWarm": "অটো + রাতের উষ্ণতা",
@@ -747,7 +747,8 @@ export const bn: Record<string, string> = {
   // Guide Page
   "guide.title": "গাইড",
   "guide.subtitle": "মুহূর্ত ব্রেথ সম্পর্কে আপনার যা জানা দরকার — আপনার মননশীল শ্বাস-প্রশ্বাসের সঙ্গী।",
-  "guide.version": "v2.0",
+  "guide.version": "v1.0.0",
+  "settings.credit": "মুহূর্ত ব্রেথ v১.০.০ · লেখক: সজল ইসলাম",
   "guide.searchPlaceholder": "গাইড খুঁজুন...",
 
   // Getting Started
