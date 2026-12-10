@@ -651,6 +651,8 @@ export default function Settings() {
         </section>
       </div>
 
+      <p className="pt-2 text-center text-[11px] text-muted-foreground">{t("settings.credit")}</p>
+
       <DonateDialog open={showDonateDialog} onOpenChange={setShowDonateDialog} />
     </div>
   );

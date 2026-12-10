@@ -135,11 +135,11 @@ export default function Home() {
 
   const hour = new Date().getHours();
   const greeting =
-    hour < 12
+    hour >= 5 && hour < 12
       ? t("home.greeting.morning")
-      : hour < 17
+      : hour >= 12 && hour < 17
         ? t("home.greeting.afternoon")
-        : hour < 22
+        : hour >= 17 && hour < 22
           ? t("home.greeting.evening")
           : t("home.greeting.night");
 
@@ -276,7 +276,7 @@ export default function Home() {
           <div className="flex flex-col items-center justify-center gap-1 rounded-2xl border border-border bg-card p-3">
             <Zap className="h-5 w-5 text-primary" />
             <span className="text-xl font-bold text-foreground">
-              Lv.{xpState.level}
+              {t("common.levelShort", { level: xpState.level })}
             </span>
             <span className="text-[10px] text-muted-foreground">
               {t(`xp.${xpState.title}`)}
@@ -303,7 +303,7 @@ export default function Home() {
               )}
             </div>
           </div>
-          <Progress value={xpState.xpProgress} className="h-1.5" />
+          <Progress value={xpState.progressToNext} className="h-1.5" />
         </div>
 
         {/* Daily Challenges */}
@@ -497,7 +497,8 @@ export default function Home() {
                 <TechniqueCard
                   key={tech.id}
                   technique={tech}
-                  onToggleFav={() => handleToggleFav(tech.id)}
+                  isFavorite={favorites.includes(tech.id)}
+                  onToggleFavorite={() => handleToggleFav(tech.id)}
                   compact
                   progression={progressionMap[tech.id]}
                   totalSessions={totalSessions}

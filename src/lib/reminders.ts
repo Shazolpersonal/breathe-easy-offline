@@ -23,6 +23,7 @@ export function addReminder(reminder: Reminder) {
   const all = getReminders();
   all.push(reminder);
   saveReminders(all);
+  void syncNativeReminders();
 }
 
 export function updateReminder(id: string, partial: Partial<Reminder>) {
@@ -30,13 +31,24 @@ export function updateReminder(id: string, partial: Partial<Reminder>) {
   const idx = all.findIndex(r => r.id === id);
   if (idx >= 0) all[idx] = { ...all[idx], ...partial };
   saveReminders(all);
+  void syncNativeReminders();
 }
 
 export function deleteReminder(id: string) {
   saveReminders(getReminders().filter(r => r.id !== id));
+  void syncNativeReminders();
 }
 
 export async function requestNotificationPermission(): Promise<boolean> {
+  if (isNativeApp()) {
+    try {
+      const { LocalNotifications } = await import("@capacitor/local-notifications");
+      const result = await LocalNotifications.requestPermissions();
+      const granted = result.display === "granted";
+      if (granted) void syncNativeReminders();
+      return granted;
+    } catch { return false; }
+  }
   if (!("Notification" in window)) return false;
   if (Notification.permission === "granted") return true;
   if (Notification.permission === "denied") return false;
@@ -45,6 +57,7 @@ export async function requestNotificationPermission(): Promise<boolean> {
 }
 
 export function getNotificationPermission(): NotificationPermission | "unsupported" {
+  if (isNativeApp()) return "default";
   if (!("Notification" in window)) return "unsupported";
   return Notification.permission;
 }
@@ -62,6 +75,7 @@ let reminderInterval: ReturnType<typeof setInterval> | null = null;
 const firedToday = new Set<string>();
 
 export function startReminderChecker() {
+  void syncNativeReminders();
   if (reminderInterval) return;
 
   // Reset fired set at midnight
@@ -97,5 +111,48 @@ export function stopReminderChecker() {
   if (reminderInterval) {
     clearInterval(reminderInterval);
     reminderInterval = null;
+  }
+}
+
+// --- Native (Android) reminders via Capacitor Local Notifications ---
+// On the web the interval checker above is used; inside the APK these
+// scheduled notifications fire even when the app is closed.
+function isNativeApp(): boolean {
+  const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+  return !!cap?.isNativePlatform?.();
+}
+
+function nativeId(reminderId: string, day: number): number {
+  let hash = 0;
+  const s = `${reminderId}-${day}`;
+  for (let i = 0; i < s.length; i++) hash = (hash * 31 + s.charCodeAt(i)) >>> 0;
+  return (hash % 2000000000) + 1;
+}
+
+export async function syncNativeReminders(): Promise<void> {
+  if (!isNativeApp()) return;
+  try {
+    const { LocalNotifications } = await import("@capacitor/local-notifications");
+    const pending = await LocalNotifications.getPending();
+    if (pending.notifications.length > 0) {
+      await LocalNotifications.cancel({ notifications: pending.notifications.map(n => ({ id: n.id })) });
+    }
+    const toSchedule = getReminders()
+      .filter(r => r.enabled)
+      .flatMap(r => {
+        const [hour, minute] = r.time.split(":").map(Number);
+        if (!Number.isFinite(hour) || !Number.isFinite(minute)) return [];
+        return r.days.map(day => ({
+          id: nativeId(r.id, day),
+          title: "মুহূর্ত ব্রেথ 🌬️",
+          body: r.message,
+          schedule: { on: { weekday: day + 1, hour, minute }, allowWhileIdle: true },
+        }));
+      });
+    if (toSchedule.length > 0) {
+      await LocalNotifications.schedule({ notifications: toSchedule });
+    }
+  } catch {
+    // Native plugin unavailable — web checker remains the fallback.
   }
 }

@@ -1,12 +1,13 @@
 // PWA Install Prompt Manager — captures beforeinstallprompt event
 
-let deferredPrompt: unknown = null;
+interface BeforeInstallPromptEvent extends Event { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }>; }
+let deferredPrompt: BeforeInstallPromptEvent | null = null;
 let installed = false;
 
 if (typeof window !== "undefined") {
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
-    deferredPrompt = e;
+    deferredPrompt = e as BeforeInstallPromptEvent;
   });
 
   window.addEventListener("appinstalled", () => {

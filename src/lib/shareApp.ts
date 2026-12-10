@@ -1,6 +1,6 @@
 import { toast } from "sonner";
 
-const APP_URL = "https://muhurto.lovable.app";
+const APP_URL = "https://smoke-free-path.pages.dev/";
 
 async function nativeShareOrCopy(data: { title: string; text: string; url?: string }) {
   try {
@@ -9,7 +9,7 @@ async function nativeShareOrCopy(data: { title: string; text: string; url?: stri
       return;
     }
   } catch (e: unknown) {
-    if (e?.name === "AbortError") return; // user cancelled
+    if (e instanceof Error && e.name === "AbortError") return; // user cancelled
   }
   // Fallback: copy to clipboard
   try {
@@ -22,8 +22,8 @@ async function nativeShareOrCopy(data: { title: string; text: string; url?: stri
 
 export function shareApp(lang: "en" | "bn") {
   const text = lang === "bn"
-    ? "আমি মুহূর্ত ব্রেথ দিয়ে শ্বাস-প্রশ্বাসের অনুশীলন করি — বিনামূল্যে ব্যবহার করুন!"
-    : "I use Muhurto Breath for breathing exercises — try it free!";
+    ? "আমি মুহূর্ত ব্রেথ দিয়ে শ্বাস-প্রশ্বাসের অনুশীলন করি।"
+    : "I use Muhurto Breath for breathing exercises.";
   nativeShareOrCopy({ title: "Muhurto Breath", text, url: APP_URL });
 }
 

@@ -21,7 +21,7 @@ function getStoredLanguage(): Language {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored === "en" || stored === "bn") return stored;
   } catch { /* empty */ }
-  return "en";
+  return "bn";
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -37,7 +37,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       let str = translations[language][key] ?? translations.en[key] ?? key;
       if (params) {
         for (const [k, v] of Object.entries(params)) {
-          str = str.replace(new RegExp(`\\{\\{${k}\\}\\}`, "g"), String(v));
+          const text = language === "bn"
+            ? String(v).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)])
+            : String(v);
+          str = str.replace(new RegExp(`\\{\\{${k}\\}\\}`, "g"), text);
         }
       }
       return str;

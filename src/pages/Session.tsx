@@ -205,6 +205,12 @@ export default function Session() {
   const [recoverableSession, setRecoverableSession] = useState<RecoverableSession | null>(null);
   const SESSION_STORAGE_KEY = "breathe_session_recovery";
 
+  // Always release the microphone when leaving this page
+  useEffect(() => () => {
+    breathDetectorRef.current?.stop();
+    breathDetectorRef.current = null;
+  }, []);
+
   useEffect(() => {
     const moodParam = params.get("mood");
     if (moodParam) setMoodBefore(Number(moodParam));
@@ -410,7 +416,9 @@ export default function Session() {
     const actualDuration = (now - phaseStartRef.current) / 1000;
     phaseTimestampsRef.current.push({ phaseIndex, expectedDuration: currentPhases[phaseIndex].duration, actualDuration });
 
-    const calm = calculateCalmScore(phaseTimestampsRef.current);
+    const calm = completedCycles === 0
+      ? { score: 0, labelKey: "calm.buildingFocus", color: "muted-foreground" }
+      : calculateCalmScore(phaseTimestampsRef.current);
     setCalmResult(calm);
 
     const result = updateProgression(technique.id, completedCycles);

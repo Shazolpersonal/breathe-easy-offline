@@ -17,7 +17,7 @@ export default function WeeklySummary() {
   };
 
   const handleShare = async () => {
-    const text = `🧘 ${t("weekly.shareTitle")}\n📊 ${summary.totalSessions} ${t("common.sessions")} · ${summary.totalMinutes} ${t("common.min")}\n🔥 ${summary.streak} ${t("common.days")} ${t("home.dayStreak").toLowerCase()}\n⚡ ${summary.xpEarned} XP\n${summary.bestCalmScore ? `🧠 ${t("weekly.bestCalm")}: ${summary.bestCalmScore}%` : ""}\n\nmuhurto.lovable.app`;
+    const text = `🧘 ${t("weekly.shareTitle")}\n📊 ${summary.totalSessions} ${t("common.sessions")} · ${summary.totalMinutes} ${t("common.min")}\n🔥 ${summary.streak} ${t("common.days")} ${t("home.dayStreak").toLowerCase()}\n⚡ ${summary.xpEarned} XP\n${summary.bestCalmScore ? `🧠 ${t("weekly.bestCalm")}: ${summary.bestCalmScore}%` : ""}\n\nsmoke-free-path.pages.dev`;
     if (navigator.share) {
       try { await navigator.share({ text }); } catch { /* empty */ }
     } else {

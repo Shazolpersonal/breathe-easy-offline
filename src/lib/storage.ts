@@ -37,7 +37,7 @@ export interface AppSettings {
   visualizationType: "circle" | "wave" | "bars" | "mandala";
   soundscapeType: "off" | "rain" | "ocean" | "wind";
   soundscapeVolume: number;
-  themeMode: "manual" | "auto" | "auto-warm";
+  themeMode: "manual" | "manual-light" | "auto" | "auto-warm";
   highContrast: boolean;
   largeText: boolean;
   reducedMotion: boolean;
@@ -350,6 +350,9 @@ export interface ImportValidationResult {
 export function validateImportData(json: string): ImportValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
+  if (json.length > 5 * 1024 * 1024) {
+    return { success: false, errors: ["import.error.invalidJson"], warnings };
+  }
 
   try {
     const data = JSON.parse(json, secureJsonReviver);
@@ -359,12 +362,22 @@ export function validateImportData(json: string): ImportValidationResult {
       if (!Array.isArray(data.sessions)) {
         errors.push("import.error.sessionsNotArray");
       } else {
+        if (data.sessions.length > 10000) errors.push("import.error.tooManyErrors");
         for (let i = 0; i < data.sessions.length; i++) {
           const s = data.sessions[i];
-          if (typeof s.id !== "string") errors.push(`import.error.sessionMissingId`);
-          if (typeof s.techniqueId !== "string") errors.push(`import.error.sessionMissingTechnique`);
-          if (typeof s.date !== "string") errors.push(`import.error.sessionMissingDate`);
-          if (typeof s.durationSeconds !== "number") errors.push(`import.error.sessionMissingDuration`);
+          if (!s || typeof s !== "object") { errors.push("import.error.invalidJson"); continue; }
+          if (typeof s.id !== "string" || s.id.length > 100) errors.push(`import.error.sessionMissingId`);
+          if (typeof s.techniqueId !== "string" || s.techniqueId.length > 100) errors.push(`import.error.sessionMissingTechnique`);
+          if (typeof s.date !== "string" || Number.isNaN(Date.parse(s.date))) errors.push(`import.error.sessionMissingDate`);
+          if (typeof s.durationSeconds !== "number" || !Number.isFinite(s.durationSeconds) || s.durationSeconds < 0 || s.durationSeconds > 86400) errors.push(`import.error.sessionMissingDuration`);
+          if (s.completedCycles !== undefined && (typeof s.completedCycles !== "number" || !Number.isFinite(s.completedCycles) || s.completedCycles < 0 || s.completedCycles > 10000)) errors.push("import.error.invalidJson");
+          for (const k of ["moodBefore", "moodAfter"] as const) {
+            if (s[k] !== undefined && (typeof s[k] !== "number" || s[k] < 1 || s[k] > 5)) errors.push("import.error.invalidJson");
+          }
+          if (s.calmScore !== undefined && (typeof s.calmScore !== "number" || !Number.isFinite(s.calmScore) || s.calmScore < 0 || s.calmScore > 100)) errors.push("import.error.invalidJson");
+          for (const k of ["techniqueName", "journal"] as const) {
+            if (s[k] !== undefined && (typeof s[k] !== "string" || s[k].length > 5000)) errors.push("import.error.invalidJson");
+          }
           if (errors.length > 3) {
             errors.push("import.error.tooManyErrors");
             break;
@@ -459,8 +472,8 @@ export function importDataSmart(json: string, skipDuplicates: boolean = true): I
   // Restore additional keys
   const extraKeys = ["breathe_xp", "breathe_mood_records", "breathe_challenge_history", "breathe_progression", "breathe_badges_seen"];
   for (const key of extraKeys) {
-    if (data[key] != null) {
-      localStorage.setItem(key, typeof data[key] === "string" ? data[key] : JSON.stringify(data[key]));
+    if (data[key] != null && typeof data[key] === "object") {
+      localStorage.setItem(key, JSON.stringify(data[key]));
     }
   }
 
@@ -477,6 +490,8 @@ export function importDataSmart(json: string, skipDuplicates: boolean = true): I
 }
 
 export function importData(json: string) {
+  const validation = validateImportData(json);
+  if (!validation.success) throw new Error("Invalid import data");
   const data = sanitizeObjectStrings(JSON.parse(json, secureJsonReviver));
   // Validate sessions array
   if (data.sessions) {
@@ -502,8 +517,8 @@ export function importData(json: string) {
   // Restore additional keys
   const extraKeys = ["breathe_xp", "breathe_mood_records", "breathe_challenge_history", "breathe_progression", "breathe_badges_seen"];
   for (const key of extraKeys) {
-    if (data[key] != null) {
-      localStorage.setItem(key, typeof data[key] === "string" ? data[key] : JSON.stringify(data[key]));
+    if (data[key] != null && typeof data[key] === "object") {
+      localStorage.setItem(key, JSON.stringify(data[key]));
     }
   }
 }
