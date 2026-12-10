@@ -89,11 +89,11 @@ export const bn: Record<string, string> = {
   "technique.wim-hof.name": "উইম হফ মেথড",
   "technique.wim-hof.description": "শক্তিশালী শ্বাস-প্রশ্বাসের পর দীর্ঘ ধারণ। শক্তিদায়ক ও উদ্দীপক।",
   "technique.wim-hof.benefits.0": "শক্তি বাড়ায়",
-  "technique.wim-hof.benefits.1": "রোগ প্রতিরোধ ক্ষমতা শক্তিশালী করে",
+  "technique.wim-hof.benefits.1": "শক্তি ও সজাগতা বাড়াতে সাহায্য করতে পারে",
   "technique.wim-hof.benefits.2": "ইচ্ছাশক্তি বাড়ায়",
 
   "technique.physiological-sigh.name": "ফিজিওলজিক্যাল সাই",
-  "technique.physiological-sigh.description": "স্ট্যানফোর্ড গবেষিত ডাবল শ্বাস নেওয়ার পর দীর্ঘ নিঃশ্বাস। তাৎক্ষণিক শান্ত হওয়ার দ্রুততম উপায়।",
+  "technique.physiological-sigh.description": "স্ট্যানফোর্ড গবেষিত ডাবল শ্বাস নেওয়ার পর দীর্ঘ নিঃশ্বাস। দ্রুত শান্ত হতে সাহায্য করতে পারে।",
   "technique.physiological-sigh.benefits.0": "তাৎক্ষণিক শান্তি",
   "technique.physiological-sigh.benefits.1": "CO₂ কমায়",
   "technique.physiological-sigh.benefits.2": "বিজ্ঞান-ভিত্তিক",
@@ -117,10 +117,10 @@ export const bn: Record<string, string> = {
   "technique.diaphragmatic.benefits.2": "কোর স্থিতিশীলতা বাড়ায়",
 
   "technique.pursed-lip.name": "পার্সড লিপ ব্রিদিং",
-  "technique.pursed-lip.description": "COPD ও হাঁপানি রোগীদের জন্য চিকিৎসা-মানের কৌশল। শ্বাসের হার কমায় ও বায়ুচলাচল উন্নত করে।",
+  "technique.pursed-lip.description": "শ্বাসকষ্টে আরাম পেতে অনেকে এই কৌশল ব্যবহার করেন। এটি চিকিৎসার বিকল্প নয়।",
   "technique.pursed-lip.benefits.0": "শ্বাসনালী খোলে",
   "technique.pursed-lip.benefits.1": "শ্বাসকষ্ট কমায়",
-  "technique.pursed-lip.benefits.2": "চিকিৎসা-মানের",
+  "technique.pursed-lip.benefits.2": "ধীরে শ্বাস ছাড়তে সাহায্য করে",
 
   "technique.energizing-breath.name": "এনার্জাইজিং ব্রিদ (২-১-৪-১)",
   "technique.energizing-breath.description": "দ্রুত শ্বাস, সংক্ষিপ্ত ধারণ, দীর্ঘ নিঃশ্বাস। সজাগতার জন্য সিম্প্যাথেটিক সিস্টেম সক্রিয় করে।",
@@ -732,10 +732,10 @@ export const bn: Record<string, string> = {
 
   // Donate
   "donate.title": "মুহূর্ত সমর্থন করুন",
-  "donate.subtitle": "বিনামূল্যে শ্বাস-প্রশ্বাসের সরঞ্জাম লক্ষ লক্ষ মানুষের কাছে পৌঁছাতে সাহায্য করুন। প্রতিটি দান আমাদের মিশনকে এগিয়ে নেয়।",
+  "donate.subtitle": "শ্বাস-প্রশ্বাসের এই সরঞ্জাম আরও মানুষের কাছে পৌঁছাতে সাহায্য করুন। প্রতিটি দান আমাদের মিশনকে এগিয়ে নেয়।",
   "donate.button": "দান করুন",
   "donate.custom": "কাস্টম পরিমাণ",
-  "donate.thanks": "আপনার উদার সহায়তার জন্য ধন্যবাদ! আপনি লক্ষ লক্ষ মানুষকে ভালো শ্বাস নিতে সাহায্য করছেন।",
+  "donate.thanks": "আপনার উদার সহায়তার জন্য ধন্যবাদ! আপনি আরও মানুষকে ভালো শ্বাস নিতে সাহায্য করছেন।",
   "donate.thanksTitle": "ধন্যবাদ! 💚",
   "donate.secure": "পেমেন্ট 2Checkout (Verifone) দ্বারা নিরাপদে প্রক্রিয়া করা হয়। আমরা কখনো আপনার কার্ডের তথ্য দেখি না।",
   "donate.invalidAmount": "দয়া করে একটি পরিমাণ নির্বাচন করুন বা লিখুন",
@@ -818,7 +818,7 @@ export const bn: Record<string, string> = {
   "guide.tech.wim": "উইম হফ মেথড",
   "guide.tech.wim.pattern": "২-২ (×৩)",
   "guide.tech.wim.diff": "উন্নত",
-  "guide.tech.wim.best": "শক্তি, রোগ প্রতিরোধ",
+  "guide.tech.wim.best": "শক্তি ও সজাগতা",
   "guide.phases": "ফেজ বোঝা",
   "guide.phasesDesc": "প্রতিটি কৌশল ফেজের একটি চক্র: শ্বাস নেওয়া, ধরে রাখা, শ্বাস ছাড়া এবং কখনও কখনও শ্বাস ছাড়ার পর ধরে রাখা। প্রতিটি ফেজের সময়কাল সেকেন্ডে পরিমাপ করা হয়। সব ফেজের একটি সম্পূর্ণ পাস = একটি চক্র।",
   "guide.difficultyTitle": "কঠিনতার স্তর ও আনলকিং",
@@ -1023,6 +1023,8 @@ export const bn: Record<string, string> = {
   // Footer
   "guide.footer1": "মুহূর্ত ব্রেথ — একটু সময় নিয়ে শ্বাস নিন। 🌬️",
   "guide.footer2": "মননশীল শ্বাস-প্রশ্বাসের জন্য ❤️ দিয়ে তৈরি।",
+  "guide.disclaimer": "এটি চিকিৎসার বিকল্প নয়। শ্বাসকষ্ট, হৃদরোগ বা গর্ভাবস্থায় ডাক্তারের পরামর্শ নিন। মাথা ঘুরলে থামুন।",
+  "guide.credit": "লেখক: সজল ইসলাম",
 
   // Daily Goal
   "settings.dailyGoal": "দৈনিক লক্ষ্য: {{min}} মিনিট",
